@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title> College Station Weekly Temperature Forecast </title>
+    <script src="https://d3js.org/d3.v4.min.js"></script>
+
+    
+
+     <style>
+        #chart div{
+            font: 10px sans-serif;
+            background-color: steelblue;
+            text-align: right;
+            padding: 3px;
+            margin: 1px;
+            color: white;
+        }
+
+     </style>
+     <!-- Color Scale -->
+    <script src="https://d3js.org/d3-scale-chromatic.v1.min.js"></script>
+
+  </head>
+  <body>
+    <div id="chart"></div>
+
+    <script>
+
+
+  // set the dimensions and margins of the graph
+  var margin = {top: 10, right: 100, bottom: 30, left: 30},
+    width = 460 - margin.left - margin.right,
+    height = 400 - margin.top - margin.bottom;
+
+  
+// append the svg object to the body of the page
+var svg = d3.select("#chart")
+  .append("svg")
+    .attr("width", width + margin.left + margin.right)
+    .attr("height", height + margin.top + margin.bottom)
+  .append("g")
+    .attr("transform",
+          "translate(" + margin.left + "," + margin.top + ")");
+
+        //data = our D3 data 
+       const data = [
+      { day: "Sat", high: 82, low: 67 },
+      { day: "Sun", high: 81, low: 59 },
+      { day: "Mon", high: 81, low: 50 },
+      { day: "Tue", high: 70, low: 47 },
+      { day: "Wed", high: 77, low: 51 },
+      { day: "Thu", high: 78, low: 60 },
+      { day: "Fri", high: 79, low: 66 },
+      { day: "Sa", high: 80, low: 66 }
+       ];
+
+       
+       // List of groups 
+    var allGroup = ["high", "low"]
+
+    // Reformat the data: we need an array of arrays of {x, y} tuples
+    var dataReady = allGroup.map( function(grpName) { // .map allows to do something for each element of the list
+      return {
+        name: grpName,
+        values: data.map(function(d) {
+          return {time: d.time, value: +d[grpName]};
+        })
+      };
+    });
+
+     // A color scale: one color for each group
+    var myColor = d3.scaleOrdinal()
+      .domain(allGroup)
+      .range(d3.schemeSet2);
+
+     // Add X axis --> it is a date format
+    var x = d3.scaleLinear()
+      .domain(["Sat","Sa"])
+      .range([ 0, width ]);
+    svg.append("g")
+      .attr("transform", "translate(0," + height + ")")
+      .call(d3.axisBottom(x));
+
+
+    </script>
+
+
+ 
+
+  </body>
+</html>
